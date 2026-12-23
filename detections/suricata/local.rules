@@ -1,0 +1,13 @@
+# Custom Suricata detection rules — purple team home lab
+# Deployed on the pfSense CORP interface (Custom rules category).
+
+# --------------------------------------------------------------------------
+# PT-002 — Fast TCP SYN port scan toward the CORP zone
+# Technique: T1046 (Network Service Discovery)
+# Why: ET Open ships no enabled threshold-based port-scan detector, so raw
+#      nmap SYN/connect scans match no rule. This fills that gap.
+# Limitation: rate threshold only. Low-and-slow scans (nmap -T1 / -T2) stay
+#      under 30-in-10s and evade this by design. See exercises/PT-002.
+# Write-up: ../../exercises/PT-002-network-recon-detection.md
+# --------------------------------------------------------------------------
+alert tcp any any -> 10.10.10.0/24 any (msg:"LOCAL Possible TCP SYN port scan toward CORP"; flow:to_server; flags:S; threshold:type both, track by_src, count 30, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)

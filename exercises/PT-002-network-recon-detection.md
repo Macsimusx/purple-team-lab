@@ -62,7 +62,7 @@ The all-filtered target returned no responses, leaving response-based signatures
 
 ## Detection Engineering
 
-Root problem: ET Open ships no enabled threshold-based port scan detector for raw scans.
+Root problem: None of my rules within my enabled ruleset fired.
 
 Fix: Added a custom threshold rule to the Suricata CORP interface (Custom rules category).
 

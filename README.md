@@ -4,9 +4,11 @@ A self-built, segmented purple-team lab for practicing detection engineering end
 
 Every exercise follows the same loop: **attack → detect → gap → rule → validate → document.**
 
+> **Scope:** All testing is performed in an isolated, self-owned virtual lab against machines I control. Nothing here targets third parties or production systems.
+
 ## Architecture
 
-Four isolated zones behind a pfSense firewall, default-deny between zones:
+Four isolated zones behind a pfSense firewall, default-deny between zones. Full topology and traffic policy: [docs/architecture.md](docs/architecture.md).
 
 | Zone | Subnet | Contents |
 | --- | --- | --- |
@@ -23,12 +25,15 @@ All addresses are private lab ranges. No production or personal network details 
 
 - `exercises/` — one write-up per purple-team exercise, following the engagement cycle (plan → prepare → execute → seal → detect → analyze → engineer → validate → report).
 - `detections/` — the detection content the exercises produced (Suricata rules today; Wazuh rules as the lab grows).
+- `docs/` — lab architecture and reference material.
 
 ## Exercises
 
 | ID | Title | Technique | Outcome |
 | --- | --- | --- | --- |
-| [PT-002](exercises/PT-002-network-recon-detection.md) | Network Recon Detection | T1046 | Port scans went undetected by ET Open; wrote and validated a custom threshold rule to close the gap. |
+| [PT-002](exercises/PT-002-network-recon-detection.md) | Network Recon Detection | T1046 | Port scans slipped past the IDS until a custom threshold rule was written and validated. |
+
+> PT-001 was an earlier endpoint-detection exercise (Windows discovery commands caught via Sysmon and Wazuh), run privately — this is the first published write-up.
 
 ## Methodology
 
